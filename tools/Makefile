@@ -72,6 +72,19 @@ ifneq ($(CONFIG_CMD_BOOTEFI_SELFTEST)$(CONFIG_FWU_MDATA_GPT_BLK),)
 hostprogs-always-y += file2include
 endif
 
+# Rockchip pack tools
+ifdef CONFIG_ARCH_ROCKCHIP
+hostprogs-always-y += boot_merger
+hostprogs-always-y += trust_merger
+hostprogs-always-y += loaderimage
+hostprogs-always-y += resource_tool
+
+boot_merger-objs := rockchip/boot_merger.o rockchip/sha2.o
+trust_merger-objs := rockchip/trust_merger.o rockchip/sha2.o generated/lib/sha256.o
+loaderimage-objs := rockchip/loaderimage.o rockchip/sha.o generated/lib/sha256.o rockchip/crc32_rk.o
+resource_tool-objs := rockchip/resource_tool.o
+endif
+
 FIT_OBJS-y := fit_common.o fit_image.o image-host.o generated/boot/image-fit.o
 FIT_SIG_OBJS-$(CONFIG_TOOLS_LIBCRYPTO) := image-sig-host.o generated/boot/image-fit-sig.o
 FIT_CIPHER_OBJS-$(CONFIG_TOOLS_LIBCRYPTO) := generated/boot/image-cipher.o

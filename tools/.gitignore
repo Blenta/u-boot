@@ -42,3 +42,7 @@
 /version.h
 /xway-swap-bytes
 /boot
+/boot_merger
+/loaderimage
+/resource_tool
+/trust_merger
