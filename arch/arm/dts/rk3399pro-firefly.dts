@@ -46,6 +46,38 @@
 		};
 	};
 
+    usbdrd3_0: usb0 {
+        compatible = "rockchip,rk3399-dwc3";
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        clocks = <&cru SCLK_USB3OTG0_REF>, <&cru SCLK_USB3OTG0_SUSPEND>,
+                 <&cru ACLK_USB3OTG0>, <&cru ACLK_USB3_RKSOC_AXI_PERF>,
+                 <&cru ACLK_USB3>, <&cru ACLK_USB3_GRF>;
+        clock-names = "ref_clk", "suspend_clk",
+                      "bus_clk", "aclk_usb3_rksoc_axi_perf",
+                      "aclk_usb3", "aclk_usb3_grf";
+        resets = <&cru SRST_A_USB3_OTG0>;
+        reset-names = "usb3-otg";
+        status = "okay";
+
+        usbdrd_dwc3_0: usb@fe800000 {
+            compatible = "snps,dwc3";
+            reg = <0x0 0xfe800000 0x0 0x100000>;
+            dr_mode = "peripheral";
+            maximum-speed = "high-speed";
+			phy_type = "utmi_wide";
+			phys = <&u2phy0_otg>;
+			phy-names = "usb2-phy";
+            snps,dis_enblslpm_quirk;
+            snps,dis-u2-freeclk-exists-quirk;
+            snps,dis_u2_susphy_quirk;
+            snps,dis-del-phy-power-chg-quirk;
+            snps,dis-tx-ipgap-linecheck-quirk;
+            status = "okay";
+        };
+    };
+
 	vdd_center: vdd-center {
 		compatible = "pwm-regulator";
 		pwms = <&pwm3 0 25000 1>;
@@ -254,16 +286,39 @@
 	status = "okay";
 };
 
+&u2phy0 {
+	status = "okay";
+};
+
+&u2phy0_otg {
+	status = "okay";
+};
+
+&u2phy0_host {
+	status = "okay";
+};
+
+&u2phy1 {
+	status = "okay";
+};
+
+&u2phy1_otg {
+	status = "okay";
+};
+
+&u2phy1_host {
+	status = "okay";
+};
+
+&usb_host1_ehci {
+	status = "okay";
+};
+
 &usb_host0_ehci {
 	status = "okay";
 };
 
 &usb_host0_ohci {
-	status = "okay";
-};
-
-&dwc3_typec0 {
-	vbus-supply = <&vcc5v0_typec0>;
 	status = "okay";
 };
 
