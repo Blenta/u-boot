@@ -366,6 +366,8 @@ static int rk_display_init(struct udevice *dev, ulong fbbase, ofnode ep_node)
 		l2bpp = VIDEO_BPP16;
 		break;
 	case VOP_MODE_HDMI:
+		l2bpp = VIDEO_BPP16;
+		break;
 	case VOP_MODE_MIPI:
 		l2bpp = VIDEO_BPP32;
 		break;
