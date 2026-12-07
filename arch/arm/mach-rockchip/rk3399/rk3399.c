@@ -81,6 +81,8 @@ void rockchip_stimer_init(void)
 }
 #endif
 
+#define PMUCRU_BASE	0xff750000
+
 int arch_cpu_init(void)
 {
 
@@ -106,6 +108,13 @@ int arch_cpu_init(void)
 	rk_clrreg(&grf->emmccore_con[11], 0x0ff);
 #endif
 
+#if defined(CONFIG_ROCKCHIP_RK3399PRO)
+	struct rk3399_pmucru *pmucru = (void *)PMUCRU_BASE;
+
+	/* set wifi_26M to 24M and disabled by default (RK3399Pro NPU) */
+	writel(0x7f002000, &pmucru->pmucru_clksel[1]);
+	writel(0x01000100, &pmucru->pmucru_clkgate_con[0]);
+#endif
 	return 0;
 }
 

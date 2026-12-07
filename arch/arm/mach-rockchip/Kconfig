@@ -319,6 +319,9 @@ config ROCKCHIP_RK3399
 	  and video codec support. Peripherals include Gigabit Ethernet,
 	  USB2 host and OTG, SDIO, I2S, UARTs, SPI, I2C and PWMs.
 
+config ROCKCHIP_RK3399PRO
+	bool "Support Rockchip RK3399Pro"
+
 config ROCKCHIP_RK3506
 	bool "Support Rockchip RK3506"
 	select CPU_V7A
