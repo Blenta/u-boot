@@ -5,6 +5,12 @@
 
 #include "rk356x-u-boot.dtsi"
 
+/ {
+	config {
+		bootcmd = "fdt addr ${fdtcontroladdr}; fdt get value spl_dev /chosen u-boot,spl-boot-device; if test \"${spl_dev}\" = \"/mmc@fe2b0000\"; then setenv boot_mmc 1; else setenv boot_mmc 0; fi; echo Booting from mmc ${boot_mmc}; mmc dev ${boot_mmc}; mmc read 0x20000000 0x8000 0x20000; cp.b 0x20022400 ${kernel_addr_r} 0x137c808; cp.b 0x20000800 ${fdt_addr_r} 0x21a98; fdt addr ${fdt_addr_r}; fdt set /fiq-debugger status okay; fdt set /serial@fe660000 status disabled; setenv fdt_high 0xffffffffffffffff; setenv bootargs \"earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=/dev/mmcblk${boot_mmc}p6 rw rootwait\"; booti ${kernel_addr_r} - ${fdt_addr_r}";
+	};
+};
+
 &vdd_npu {
 	regulator-always-on;
 	regulator-boot-on;
