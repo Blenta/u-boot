@@ -4,3 +4,11 @@
  */
 
 #include "rk356x-u-boot.dtsi"
+
+&vdd_npu {
+	regulator-always-on;
+	regulator-boot-on;
+	regulator-min-microvolt = <900000>;
+	regulator-max-microvolt = <900000>;
+};
+
