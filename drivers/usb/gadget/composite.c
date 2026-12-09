@@ -1053,6 +1053,9 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
 			} else {
 				cdev->desc.bcdUSB = cpu_to_le16(0x0200);
 			}
+			if (IS_ENABLED(CONFIG_USB_FUNCTION_ROCKUSB))
+				cdev->desc.bcdUSB = cpu_to_le16(0x0201);
+			
 			value = min(w_length, (u16) sizeof cdev->desc);
 			memcpy(req->buf, &cdev->desc, value);
 			break;
