@@ -74,6 +74,7 @@ fit-dtb.blob*
 /spl/
 /tpl/
 /vpl/
+/binman-fake
 /defconfig
 /generated_defconfig
 /Test*
