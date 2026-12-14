@@ -7,7 +7,40 @@
 
 / {
 	config {
-		bootcmd = "fdt addr ${fdtcontroladdr}; fdt get value spl_dev /chosen u-boot,spl-boot-device; if test \"${spl_dev}\" = \"/mmc@fe2b0000\"; then setenv boot_mmc 1; setenv media sd; else setenv boot_mmc 0; setenv media emmc; fi; echo Booting from mmc ${boot_mmc} (${media}); mmc dev ${boot_mmc}; mmc read 0x20000000 0x8000 0x10000; imxtract 0x20000000 kernel ${kernel_addr_r}; imxtract 0x20000000 fdt ${fdt_addr_r}; fdt addr ${fdt_addr_r}; fdt resize 0x1000; fdt rm /reserved-memory/drm-logo@00000000; fdt rm /reserved-memory/drm-cubic-lut@00000000; fdt set /vop@fe040000/ports/port@0 rockchip,plane-mask <0x15>; fdt set /vop@fe040000/ports/port@0 rockchip,primary-plane <0x02>; fdt set /vop@fe040000/ports/port@1 rockchip,plane-mask <0x2a>; fdt set /vop@fe040000/ports/port@1 rockchip,primary-plane <0x03>; if test \"${boot_mmc}\" = \"1\"; then fdt set /aliases mmc0 /dwmmc@fe2b0000; fdt set /aliases mmc1 /sdhci@fe310000; fi; fdt set /fiq-debugger status okay; fdt set /serial@fe660000 status disabled; setenv fdt_high 0xffffffffffffffff; setenv bootargs \"storagemedia=${media} androidboot.storagemedia=${media} androidboot.mode=normal rw rootwait earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=PARTUUID=614e0000-0000\"; booti ${kernel_addr_r} - ${fdt_addr_r}";
+		/* for kernel 4.x */
+		/* bootcmd = "fdt addr ${fdtcontroladdr}; fdt get value spl_dev /chosen u-boot,spl-boot-device;  \
+				if test \"${spl_dev}\" = \"/mmc@fe2b0000\"; then setenv boot_mmc 1; setenv media sd; \
+				else setenv boot_mmc 0; setenv media emmc; fi; \
+				echo Booting from mmc ${boot_mmc} (${media}); \
+				mmc dev ${boot_mmc}; mmc read 0x20000000 0x8000 0x20000; \
+				imxtract 0x20000000 kernel ${kernel_addr_r}; \
+				imxtract 0x20000000 fdt ${fdt_addr_r}; \
+				fdt addr ${fdt_addr_r}; fdt resize 0x1000; \
+				fdt rm /reserved-memory/drm-logo@00000000; fdt rm /reserved-memory/drm-cubic-lut@00000000; \
+				fdt set /vop@fe040000/ports/port@0 rockchip,plane-mask <0x15>; \
+				fdt set /vop@fe040000/ports/port@0 rockchip,primary-plane <0x02>; \
+				fdt set /vop@fe040000/ports/port@1 rockchip,plane-mask <0x2a>; \
+				fdt set /vop@fe040000/ports/port@1 rockchip,primary-plane <0x03>; \
+				if test \"${boot_mmc}\" = \"1\"; then fdt set /aliases mmc0 /dwmmc@fe2b0000; fdt set /aliases mmc1 /sdhci@fe310000; fi; \
+				fdt set /fiq-debugger status okay; fdt set /serial@fe660000 status disabled; \
+				setenv fdt_high 0xffffffffffffffff; \
+				setenv bootargs \"storagemedia=${media} androidboot.storagemedia=${media} androidboot.mode=normal rw rootwait earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=PARTUUID=614e0000-0000\"; \
+				booti ${kernel_addr_r} - ${fdt_addr_r}"; */
+
+		
+		/* for kernel 6.x */
+		bootcmd = "fdt addr ${fdtcontroladdr}; fdt get value spl_dev /chosen u-boot,spl-boot-device; \
+				if test \"${spl_dev}\" = \"/mmc@fe2b0000\"; then setenv boot_mmc 1; setenv media sd; \
+				else setenv boot_mmc 0; setenv media emmc; fi; \
+				echo Booting from mmc ${boot_mmc} (${media}); \
+				mmc dev ${boot_mmc}; mmc read 0x20000000 0x8000 0x20000; \
+				imxtract 0x20000000 kernel ${kernel_addr_r}; \
+				imxtract 0x20000000 fdt ${fdt_addr_r}; \
+				fdt addr ${fdt_addr_r}; fdt resize 0x1000; \
+				if test \"${boot_mmc}\" = \"1\"; then fdt set /aliases mmc0 /mmc@fe2b0000; fdt set /aliases mmc1 /mmc@fe310000; fi; \
+				fdt set /fiq-debugger status okay; fdt set /serial@fe660000 status disabled; \
+				setenv bootargs \"storagemedia=${media} androidboot.storagemedia=${media} androidboot.mode=normal rw rootwait earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0 root=PARTUUID=614e0000-0000\"; \
+				booti ${kernel_addr_r} - ${fdt_addr_r}";
 	};
 };
 
