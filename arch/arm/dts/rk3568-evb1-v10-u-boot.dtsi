@@ -6,6 +6,12 @@
 #include "rk356x-u-boot.dtsi"
 
 / {
+
+	aliases {
+		ethernet0 = &gmac1;
+		ethernet1 = &gmac0;
+	};
+
 	config {
 		/* for kernel 4.x */
 		/* bootcmd = "fdt addr ${fdtcontroladdr}; fdt get value spl_dev /chosen u-boot,spl-boot-device;  \
